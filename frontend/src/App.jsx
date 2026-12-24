@@ -5,7 +5,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from './auth/AuthContext.jsx';
 
-const API_URL = import.meta.env.VITE_API_URL || 'http://localhost:8000';
+const API_URL = import.meta.env.VITE_API_URL || (import.meta.env.PROD ? '/api' : 'http://localhost:8000');
 const DEFAULT_QUERY = 'educational science math history programming tutorial';
 
 const timeAgo = (publishedAt) => {

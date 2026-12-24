@@ -34,8 +34,23 @@ def home():
     }
 
 
+@app.get("/api")
+def api_home():
+    return {
+        "message": "Welcome to FocusTube API!",
+        "status": "running"
+    }
+
+
 @app.get("/health")
 def health_check():
+    return {
+        "status": "healthy"
+    }
+
+
+@app.get("/api/health")
+def api_health_check():
     return {
         "status": "healthy"
     }
@@ -45,3 +60,7 @@ app.include_router(classifier_router)
 app.include_router(youtube_router)
 app.include_router(recommendation_router)
 app.include_router(auth_router)
+app.include_router(classifier_router, prefix="/api")
+app.include_router(youtube_router, prefix="/api")
+app.include_router(recommendation_router, prefix="/api")
+app.include_router(auth_router, prefix="/api")

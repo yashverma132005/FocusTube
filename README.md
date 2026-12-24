@@ -1,4 +1,4 @@
-# FocusTube
+﻿# FocusTube
 
 FocusTube is a learning-focused video site. It searches YouTube, classifies candidate videos, and displays videos the classifier labels educational. Videos play in an embedded YouTube player.
 
@@ -90,25 +90,17 @@ The frontend uses `http://localhost:8000` as its local API URL by default. To us
 
 ## Deploying with Vercel
 
-Deploy the frontend and backend as two Vercel projects from the same GitHub repository.
+This repository is configured as one Vercel Services project. The frontend is public at `/`; the FastAPI backend is public under `/api/`. The backend routes are also available without the `/api` prefix for local development.
 
-### Frontend project
+1. Import this GitHub repository in Vercel and choose **Import multi-service project**.
+2. Keep the project root at `./`. Vercel reads the service definitions from the root `vercel.json`.
+3. Add these project environment variables for Production and Preview:
+   - `YOUTUBE_API_KEY`
+   - `DATABASE_URL`
+   - `AUTH_SECRET`
+4. Deploy. The frontend calls the backend through the same-origin `/api` path, so no frontend API URL is required for the Vercel deployment.
 
-- Root directory: `frontend`
-- Framework preset: Vite
-- Environment variable: `VITE_API_URL` set to the deployed backend URL
-
-### Backend project
-
-- Root directory: `backend`
-- Runtime: Python 3.12
-- Environment variables:
-  - `YOUTUBE_API_KEY`
-  - `DATABASE_URL`
-  - `AUTH_SECRET`
-  - `FRONTEND_ORIGIN` set to the deployed frontend URL
-
-The backend Vercel configuration includes the classifier model from `backend/ml` in the function bundle.
+The root `vercel.json` defines the `backend` and `frontend` services, sends `/api/*` requests to FastAPI, and sends other requests to Vite. It also includes the classifier artifact from `backend/ml` in the backend function bundle.
 
 ## Secrets
 
