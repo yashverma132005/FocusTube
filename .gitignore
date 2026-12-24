@@ -1,0 +1,15 @@
+# Local secrets and Vercel project metadata
+.env
+.env.*
+!.env.example
+.vercel/
+
+# Python local environments and generated files
+**/venv/
+**/.venv/
+**/__pycache__/
+**/*.py[cod]
+
+# Frontend dependencies and generated build output
+**/node_modules/
+**/dist/
