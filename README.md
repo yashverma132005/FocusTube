@@ -102,6 +102,6 @@ This repository is configured as one Vercel Services project. The frontend is pu
 
 The root `vercel.json` defines the `backend` and `frontend` services, sends `/api/*` requests to FastAPI, and sends other requests to Vite. It also includes the classifier artifact from `backend/ml` in the backend function bundle.
 
-## Secrets
+## Live Link
 
-Keep `.env` files, database connection strings, API keys, and authentication secrets out of GitHub. The root `.gitignore` excludes local environment files, Python environments, frontend dependencies, and build output. Add production environment variables through Vercel project settings.
+https://focustube-sandy.vercel.app/
